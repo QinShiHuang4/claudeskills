@@ -77,6 +77,31 @@ def extract():
     p=X();p.feed(re.sub(r'<!--i18n-->.*?<!--/i18n-->','',open(os.path.join(DOCS,f)).read(),flags=re.S));out+=p.out
   u=[x for x in dict.fromkeys(out+JS) if x not in SKIP]
   return u
+# Homepage extras per language: localized store screenshots (docs/img/screens/<code>/) and the
+# strings drawn inside the live phone mockups (the page's last <script>, which translate() skips).
+MOCKUP={'th':[
+ ('Tel Aviv, Israel · About 3 km away','กรุงเทพฯ · ห่างไปประมาณ 3 กม.'),
+ ('>Tel Aviv<','>กรุงเทพฯ<'),
+ ("[['Discover','compass'],['Likes','heart-o'],['Matches','chats'],['Profile','user']]","[['ค้นพบ','compass'],['ถูกใจคุณ','heart-o'],['แมตช์','chats'],['โปรไฟล์','user']]"),
+ ('<div class="vp">View profile</div>','<div class="vp">ดูโปรไฟล์</div>'),
+ ('60% · Shared interests','60% · ความสนใจที่ตรงกัน'),
+ ('<b>Maya sent you a Spark</b>','<b>Maya ส่ง Spark ถึงคุณ</b>'),
+ ('“Okay, that crater view…”','“วิวทะเลหมอกในรูปนั้นสวยมาก…”'),
+ ('A little more personal.','เป็นส่วนตัวขึ้นอีกนิด'),
+ ('“Okay, that crater view is unreal. Mitzpe Ramon?”','“วิวทะเลหมอกในรูปนั้นสวยมาก <span style="white-space:nowrap">ดอยอินทนนท์ใช่ไหม?”</span>'),
+ ('</svg>Like back</div>','</svg>กด Like กลับ</div>'),
+ ('<div class="rm">Remove</div>','<div class="rm">ลบ</div>'),
+ ("<h4>It's a match!</h4><p>You and Maya liked each other.</p><div class=\"cta\">Say hello</div><div class=\"later\">Keep browsing</div>",
+  '<h4>แมตช์แล้ว!</h4><p>คุณกับ Maya ถูกใจกันและกัน</p><div class="cta">ทักทายเลย</div><div class="later">เลื่อนดูต่อ</div>')]}
+def localize_home(out,code):
+  if os.path.isdir(os.path.join(DOCS,'img','screens',code)):out=out.replace('src="/img/screens/',f'src="/img/screens/{code}/')
+  pairs=MOCKUP.get(code)
+  if not pairs:return out
+  i=out.rfind('<script>');head,tail=out[:i],out[i:]
+  for a,b in pairs:
+    if a not in tail:raise SystemExit(f'{code} mockup string not found in index.html: {a}')
+    tail=tail.replace(a,b)
+  return head+tail
 def url(code,path):return path if code=='en' else '/'+code+path
 def translate(src,M):
   parts=re.split(r'(<script\b.*?</script>|<style\b.*?</style>|<svg\b.*?</svg>)',src,flags=re.S)
@@ -132,6 +157,7 @@ def build():
       out=src
       if code!='en':
         out=translate(out,M)
+        if f=='index.html':out=localize_home(out,code)
         out=out.replace('<html lang="en">',f'<html lang="{HREFLANG.get(code,code)}" dir="{d}">')
         if '<html' not in out[:200]:out=out
         for r in ROUTES:out=out.replace(f'href="{r}"',f'href="/{code}{r}"').replace(f'href="https://meetbundle.com{r}"',f'href="https://meetbundle.com/{code}{r}"')
