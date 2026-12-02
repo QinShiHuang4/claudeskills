@@ -57,7 +57,7 @@ def jsonld(code,M,desc):
 SW=('<!--i18n--><label class="langsw"><span class="sr">%LABEL%</span>'
  '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"/></g></svg>'
  '<select onchange="bundleLang(this.value)">%OPTS%</select></label>'
- '<script>function bundleLang(v){try{localStorage.setItem(\'bundle-lang\',v)}catch(e){}var p=location.pathname.replace(/^\\/(%RE%)(?=\\/)/,\'\');if(window.PAGE_LANGS&&PAGE_LANGS.indexOf(v)<0)p=\'/\';location.href=(v===\'en\'?\'\':\'/\'+v)+p+location.hash}</script>'
+ '<script>function bundleLang(v){try{localStorage.setItem(\'bundle-lang\',v)}catch(e){}var p=location.pathname.replace(/^\\/(%RE%)(?=\\/)/,\'\');p=\'/\'+p.replace(/^[\\/\\\\]+/,\'\');if(window.PAGE_LANGS&&PAGE_LANGS.indexOf(v)<0)p=\'/\';location.href=(v===\'en\'?\'\':\'/\'+v)+p+location.hash}</script>'
  '<style>.langsw{position:relative;display:inline-flex;align-items:center;gap:6px;color:inherit;min-height:44px;padding:0 8px}.langsw select{background:transparent;color:inherit;border:1px solid currentColor;border-radius:999px;padding:6px 10px;font:inherit;font-size:14px;min-height:36px;opacity:.85}.langsw select option{color:#000}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}</style><!--/i18n-->')
 class X(HTMLParser):
   def __init__(s):super().__init__();s.skip=0;s.out=[]
