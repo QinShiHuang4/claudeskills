@@ -3,6 +3,7 @@
 English pages in docs/ are the source. Translations live in i18n/<lang>.json as
 {"0": "...", "1": "..."} aligned to i18n/en.json. Run: python3 i18n/build.py"""
 import json,re,os,html
+import fonts
 from html.parser import HTMLParser
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));DOCS=os.path.join(ROOT,'docs');I=os.path.join(ROOT,'i18n')
 PAGES=['index.html','404.html','contact/index.html','delete-account/index.html','privacy/index.html','terms/index.html','child-safety/index.html','free-dating-app/index.html','safe-dating/index.html']
@@ -13,7 +14,7 @@ LIMITED_ROUTES={'/free-dating-app/':ASIA,'/safe-dating/':ASIA}
 ATTR=('alt','aria-label','placeholder','data-ok','data-mail')
 JS=["This opens your email app with your request filled in. Just press send.","Your email app should open with the request filled in. If it doesn’t, email","We couldn’t send that. Check your connection and try again, or email","Language"]
 SKIP={'Meet Bundle - Dating & Social','bundle','Bundle','Meet Bundle','App Store','Google Play','support@meetbundle.com','Meet Bundle ·','NCMEC CyberTipline','INHOPE'}
-LANGS={ # code: (native name, dir, google fonts family param, head font, body font, og locale)
+LANGS={ # code: (native name, dir, font family param for i18n/fonts.py, head font, body font, og locale)
  'en':('English','ltr','','',"",'en_US'),
  'he':('עברית','rtl','Heebo:wght@400;500;700;800','Heebo','Heebo','he_IL'),
  'ar':('العربية','rtl','Noto+Kufi+Arabic:wght@600;800&family=Noto+Sans+Arabic:wght@400;500;600','Noto Kufi Arabic','Noto Sans Arabic','ar_AR'),
@@ -143,7 +144,7 @@ def build():
       alt='' if f=='404.html' else ''.join(f'<link rel="alternate" hreflang="{HREFLANG.get(c,c)}" href="https://meetbundle.com{url(c,pp)}">' for c in pl)+f'<link rel="alternate" hreflang="x-default" href="https://meetbundle.com{pp}">'
       det='' if code!='en' else '<script>(function(){try{var s=localStorage.getItem("bundle-lang");if(s)return}catch(e){}var A=%s,L=(navigator.languages||[navigator.language||""]);for(var i=0;i<L.length;i++){var l=(L[i]||"").toLowerCase(),c=l.split("-")[0];if(c==="iw")c="he";if(c==="zh"&&/-(tw|hk|mo|hant)/.test(l))c="zh-hant";if(c==="en")return;if(A.indexOf(c)>-1){location.replace("/"+c+location.pathname+location.search+location.hash);return}}})();</script>'%json.dumps([c for c in pl if c!='en'])
       font=''
-      if fam:font=f'<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family={fam}&display=swap"><style>:root{{--head:"{hf}",system-ui,sans-serif!important;--body:"{bf}",system-ui,sans-serif!important}}body,h1,h2,h3,.hd h1,.eyebrow,.btn,input,select,textarea{{font-family:var(--body)}}h1,h2,h3{{font-family:var(--head)}}</style>'
+      if fam:font=f'<link rel="stylesheet" href="{fonts.href(fam)}"><style>:root{{--head:"{hf}",system-ui,sans-serif!important;--body:"{bf}",system-ui,sans-serif!important}}body,h1,h2,h3,.hd h1,.eyebrow,.btn,input,select,textarea{{font-family:var(--body)}}h1,h2,h3{{font-family:var(--head)}}</style>'
       if code=='ko':font+='<style>body{word-break:keep-all;overflow-wrap:break-word}</style>'
       rtl='<style>[dir=rtl] .phone,[dir=rtl] .shot-img{direction:ltr}[dir=rtl] ol.steps,[dir=rtl] ul{padding-inline-start:20px;padding-left:0}[dir=rtl] #prev svg{transform:scaleX(-1)}[dir=rtl] #next svg{transform:none!important}[dir=rtl] .h2,[dir=rtl] h1,[dir=rtl] h2{letter-spacing:0}</style>' if d=='rtl' else ''
       i18njs='' if code=='en' else '<script>window.I18N=%s</script>'%json.dumps({k:M.get(k,k) for k in JS},ensure_ascii=False)
