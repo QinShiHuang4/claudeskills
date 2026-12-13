@@ -458,5 +458,13 @@
 "Device type, app version, notification token, error diagnostics, and your app language so notifications and emails reach you in it",
 "When you delete your account, we remove your profile from view, end your matches, and redact the messages you sent. We also delete your preferences, notification settings, Likes, Winks, passes and blocks, and remove the IP address and device information from your sign-in sessions. Limited account, match and message records remain. Photos are removed in the background. A deleted or replaced photo can be recovered from private storage for 7 days and is then permanently removed. When you upload a photo, we remove its location and other hidden details and store a cleaned copy; the original upload is deleted within a few days. Backups expire on their own schedule.",
 "Meet Bundle: A little spark. Big connection.",
-"Big connection."
+"Big connection.",
+"When you delete your account, we remove your profile from view, end your matches, and redact the messages you sent. We also delete your preferences, notification settings, Likes, Winks, passes, blocks, selfies taken for a selfie check, and the record of how long you used the app each day, and remove the IP address and device information from your sign-in sessions. Limited account, match and message records remain. Photos are removed in the background. A deleted or replaced photo can be recovered from private storage for 7 days and is then permanently removed. When you upload a photo, we remove its location and other hidden details and store a cleaned copy; the original upload is deleted within a few days. Backups expire on their own schedule.",
+"Last updated: December 13, 2026",
+"Likes, Winks, Sparks, passes, matches, messages, online and last-active status, and how long you use the app each day",
+"Reports, blocks, photo review results, and a selfie, if we ask you for one",
+"To keep profiles real, we may ask you for a live selfie taken in the app. Until our team approves it, your account is paused and your profile is hidden. Only our team sees the selfie. It never appears on your profile, and we don’t use automatic face matching.",
+"Understand how the app is used. Our team sees totals and averages, not one member’s figures.",
+"Members can see your profile and the messages you send them. Authorized staff can review profile information, reports, messages included in reports, excerpts flagged by automated moderation, and selfies taken for a selfie check.",
+"We keep how long you used the app each day for 90 days, or until you delete your account. We delete a selfie 30 days after our team has decided on it, or when you delete your account. As with other photos, a deleted selfie can be recovered from private storage for 7 days and is then permanently removed."
 ]
