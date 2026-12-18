@@ -29,6 +29,15 @@ LANGS={ # code: (native name, dir, font family param for i18n/fonts.py, head fon
  'vi':('Tiếng Việt','ltr','Be+Vietnam+Pro:wght@400;500;600;800','Be Vietnam Pro','Be Vietnam Pro','vi_VN'),
  'th':('ไทย','ltr','Noto+Sans+Thai:wght@400;500;600;800','Noto Sans Thai','Noto Sans Thai','th_TH')}
 HREFLANG={'zh':'zh-Hans','zh-hant':'zh-Hant','pt':'pt'}
+# Homepage <title> and app alternateName per language. en and th match the store app names (store-listing/listing.json
+# in meetbundle-marketing); the rest are "Meet Bundle - <dating app>" in that language.
+HOME_TITLE={'en':'Meet Bundle - Dating & Social','th':'Meet Bundle - หาคู่ แชต เดต',
+ 'he':'Meet Bundle - אפליקציית היכרויות','ar':'Meet Bundle - تطبيق مواعدة','ru':'Meet Bundle - приложение для знакомств',
+ 'uk':'Meet Bundle - застосунок для знайомств','de':'Meet Bundle - Dating-App','fr':'Meet Bundle - appli de rencontre',
+ 'es':'Meet Bundle - app de citas','pt':'Meet Bundle - app de namoro','it':'Meet Bundle - app di incontri',
+ 'nl':'Meet Bundle - dating-app','zh':'Meet Bundle - 约会交友App','zh-hant':'Meet Bundle - 約會交友App',
+ 'ko':'Meet Bundle - 데이팅 앱','ja':'Meet Bundle - マッチングアプリ','vi':'Meet Bundle - Ứng dụng hẹn hò'}
+PLAY_URL='https://play.google.com/store/apps/details?id=com.meetbundle.app'
 FAQ=[('Is Meet Bundle free?',['Yes. Meet Bundle is currently subscription-free, with no payments. You can create a profile, meet people, match and chat without paying.']),
 ('What is a Spark?',['A Spark is a Like with a short message, so the other person reads your words before they decide.']),
 ('What’s the difference between a Wink, a Like and a Spark?',['A Wink is a light hello. A Like says you’re interested, and if they like you back, it’s a match. A Spark is a Like with a message.']),
@@ -50,9 +59,9 @@ def jsonld(code,M,desc):
   t=lambda x:M.get(x,x)
   home='https://meetbundle.com'+('/' if code=='en' else '/'+code+'/')
   lang=HREFLANG.get(code,code)
-  g=[{'@type':'Organization','@id':'https://meetbundle.com/#org','name':'Meet Bundle','url':'https://meetbundle.com/','logo':'https://meetbundle.com/icon-512.png','email':'support@meetbundle.com','contactPoint':{'@type':'ContactPoint','contactType':'customer support','email':'support@meetbundle.com'}},
+  g=[{'@type':'Organization','@id':'https://meetbundle.com/#org','name':'Meet Bundle','url':'https://meetbundle.com/','logo':'https://meetbundle.com/icon-512.png','email':'support@meetbundle.com','contactPoint':{'@type':'ContactPoint','contactType':'customer support','email':'support@meetbundle.com'},'sameAs':[PLAY_URL]},
    {'@type':'WebSite','@id':'https://meetbundle.com/#website','name':'Meet Bundle','url':'https://meetbundle.com/','publisher':{'@id':'https://meetbundle.com/#org'},'inLanguage':[HREFLANG.get(c,c) for c in LANGS]},
-   {'@type':'MobileApplication','name':'Meet Bundle','alternateName':'Meet Bundle - Dating & Social','operatingSystem':'Android, iOS','applicationCategory':'LifestyleApplication','applicationSubCategory':'Dating','description':re.sub(r'(?<!Meet )\bBundle\b','Meet Bundle',desc),'url':home,'inLanguage':lang,'image':'https://meetbundle.com/og.png','publisher':{'@id':'https://meetbundle.com/#org'},'offers':{'@type':'Offer','price':'0','priceCurrency':'USD'}},
+   {'@type':'MobileApplication','name':'Meet Bundle','alternateName':HOME_TITLE[code],'operatingSystem':'Android, iOS','applicationCategory':'LifestyleApplication','applicationSubCategory':'Dating','description':re.sub(r'(?<!Meet )\bBundle\b','Meet Bundle',desc),'url':home,'inLanguage':lang,'image':'https://meetbundle.com/og.png','downloadUrl':PLAY_URL,'installUrl':PLAY_URL,'publisher':{'@id':'https://meetbundle.com/#org'},'offers':{'@type':'Offer','price':'0','priceCurrency':'USD'}},
    {'@type':'FAQPage','inLanguage':lang,'mainEntity':[{'@type':'Question','name':t(q),'acceptedAnswer':{'@type':'Answer','text':' '.join(t(a) for a in ans)}} for q,ans in FAQ]}]
   return '<script type="application/ld+json">'+json.dumps({'@context':'https://schema.org','@graph':g},ensure_ascii=False).replace('</','<\\/')+'</script>'
 SW=('<!--i18n--><label class="langsw"><span class="sr">%LABEL%</span>'
@@ -169,7 +178,7 @@ def build():
         out=out.replace('<meta name="robots" content="noindex">','<meta name="robots" content="noindex">')
       out=brand(out.replace('<meta property="og:site_name" content="Bundle">','<meta property="og:site_name" content="Meet Bundle">'))
       if code=='de':out=out.replace('Meet Bundle-','Meet-Bundle-')
-      if f=='index.html':out=re.sub(r'<title>.*?</title>','<title>Meet Bundle - Dating &amp; Social</title>',out,count=1)
+      if f=='index.html':out=re.sub(r'<title>.*?</title>',lambda m:'<title>'+html.escape(HOME_TITLE[code],quote=False)+'</title>',out,count=1)
       if f=='404.html':out=re.sub(r'<link rel="canonical"[^>]*>\n?','',out)
       if f in LIMITED:  # FAQ + breadcrumb structured data from the page itself
         qs=[(html.unescape(re.sub('<[^>]+>','',a)),html.unescape(re.sub('<[^>]+>','',b))) for a,b in re.findall(r'<details class="qa"><summary>(.*?)</summary><p>(.*?)</p>',out)]
