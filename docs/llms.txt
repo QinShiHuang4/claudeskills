@@ -1,0 +1,26 @@
+# Meet Bundle
+
+> Meet Bundle is a free dating app for adults 18 and over, on iOS and Android. Members discover singles nearby, show interest with a Wink, a Like or a Spark (a Like with a short message), and can chat as soon as the interest is mutual. Seeing who likes you is free.
+
+Meet Bundle currently focuses on Thailand, starting with Bangkok and Pattaya. The app and website are available in English and Thai, and the website in 15 more languages.
+
+## Key facts
+
+- Price: free to download and use; no subscription is currently required to match and chat
+- Age: adults 18 and over only; everyone gives a date of birth at sign-up
+- Safety: new profiles and photos are reviewed before other members see them; members can block or report anyone from a profile or chat
+- Privacy: other members see an age and a city, never a birth date or exact location
+- Support: support@meetbundle.com
+
+## Pages
+
+- [Home](https://meetbundle.com/): what the app does and how it works
+- [Free dating app](https://meetbundle.com/free-dating-app/): what is free and how matching works
+- [Safe dating](https://meetbundle.com/safe-dating/): photo review, verification, blocking and reporting
+- [Thai home](https://meetbundle.com/th/): the site in Thai
+- [Get it on Google Play](https://play.google.com/store/apps/details?id=com.meetbundle.app)
+- [Privacy policy](https://meetbundle.com/privacy/)
+- [Terms of use](https://meetbundle.com/terms/)
+- [Child safety standards](https://meetbundle.com/child-safety/)
+- [Delete your account](https://meetbundle.com/delete-account/)
+- [Contact](https://meetbundle.com/contact/)

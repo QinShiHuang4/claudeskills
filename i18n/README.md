@@ -26,3 +26,11 @@ the page's strings and add the code to `ASIA` (or the page's list).
 conversion) every time the build runs. Edit Simplified Chinese, not `zh-hant.json`. For a
 Traditional-only word, use the phrase list `PH` in `zh_hant.py`. For a whole sentence that needs
 Taiwan-specific wording, add it to `zh-hant-overrides.json`, keyed by its Simplified Chinese text.
+
+## Homepage titles
+`HOME_TITLE` in `build.py` sets each language's homepage `<title>` and the app's `alternateName` in the
+structured data. English and Thai match the store app names; keep them in step when the store name changes.
+
+## llms.txt
+`docs/llms.txt` is a hand-written plain-language summary for AI assistants. It isn't built: update it
+when a fact it states changes (price, age rule, safety features, pages).
