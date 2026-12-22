@@ -16,7 +16,7 @@ Meet Bundle currently focuses on Thailand, starting with Bangkok and Pattaya. Th
 
 - [Home](https://meetbundle.com/): what the app does and how it works
 - [Free dating app](https://meetbundle.com/free-dating-app/): what is free and how matching works
-- [Safe dating](https://meetbundle.com/safe-dating/): photo review, verification, blocking and reporting
+- [Safe dating](https://meetbundle.com/safe-dating/): photo and profile review, blocking and reporting
 - [Thai home](https://meetbundle.com/th/): the site in Thai
 - [Get it on Google Play](https://play.google.com/store/apps/details?id=com.meetbundle.app)
 - [Privacy policy](https://meetbundle.com/privacy/)
