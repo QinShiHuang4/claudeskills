@@ -90,7 +90,7 @@ def extract():
 # Homepage extras per language: localized store screenshots (docs/img/screens/<code>/) and the
 # strings drawn inside the live phone mockups (the page's last <script>, which translate() skips).
 MOCKUP={'th':[
- ('Tel Aviv, Israel · About 3 km away','กรุงเทพฯ · ห่างไปประมาณ 3 กม.'),
+ ('Tel Aviv, Israel','กรุงเทพฯ'),
  ('>Tel Aviv<','>กรุงเทพฯ<'),
  ("[['Discover','compass'],['Likes','heart-o'],['Matches','chats'],['Profile','user']]","[['ค้นพบ','compass'],['ถูกใจคุณ','heart-o'],['แมตช์','chats'],['โปรไฟล์','user']]"),
  ('<div class="vp">View profile</div>','<div class="vp">ดูโปรไฟล์</div>'),
