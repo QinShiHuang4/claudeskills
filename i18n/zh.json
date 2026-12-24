@@ -469,5 +469,10 @@
 "你每天使用应用的时长会保留 90 天，或保留至你删除账户为止。自拍照会在我们的团队作出决定 30 天后删除，或在你删除账户时删除。与其他照片一样，被删除的自拍照可在私有存储中恢复 7 天，之后将被永久删除。",
 "当你首次打开应用以及完成注册时，应用会通知我们的广告效果衡量服务商 AppsFlyer。AppsFlyer 会收到你的设备类型、系统和应用版本、IP 地址、它为本次安装创建的标识符；如果你点击过我们的广告，还会收到是哪一条广告（来自 App Store 或 Google Play）。它不会收到你的广告 ID、姓名、电子邮件地址、照片、个人资料或消息。AppsFlyer 会告知 Meta、TikTok 和 Google 它们的广告是否带来了安装和注册，以便我们了解我们的哪些广告有效。",
 "通过 AppsFlyer 衡量我们的哪些广告带来了安装和注册。",
-"服务提供商包括 Render（托管）、AWS（照片存储）、Resend（电子邮件）、Firebase Cloud Messaging（推送通知）、Google（使用 Google 登录）、Apple（通过 Apple 登录）、Sentry（错误诊断）、AppsFlyer（广告效果衡量）和 Cloudflare（网站分析）。如法律要求，我们也可能披露数据。"
+"服务提供商包括 Render（托管）、AWS（照片存储）、Resend（电子邮件）、Firebase Cloud Messaging（推送通知）、Google（使用 Google 登录）、Apple（通过 Apple 登录）、Sentry（错误诊断）、AppsFlyer（广告效果衡量）和 Cloudflare（网站分析）。如法律要求，我们也可能披露数据。",
+"Meet Bundle 是一款适用于 Android 的约会应用，iOS 版即将推出。发送 Wink、Like 或附带消息的 Spark，一旦双向心动就能开始聊天。",
+"适用于 Android 的约会应用 · iOS 版即将推出",
+"即将登陆",
+"Android 版免费下载，iOS 版即将推出。",
+"Android 版免费下载，iOS 版即将推出。"
 ]

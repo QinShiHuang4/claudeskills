@@ -61,7 +61,7 @@ def jsonld(code,M,desc):
   lang=HREFLANG.get(code,code)
   g=[{'@type':'Organization','@id':'https://meetbundle.com/#org','name':'Meet Bundle','url':'https://meetbundle.com/','logo':'https://meetbundle.com/icon-512.png','email':'support@meetbundle.com','contactPoint':{'@type':'ContactPoint','contactType':'customer support','email':'support@meetbundle.com'},'sameAs':[PLAY_URL]},
    {'@type':'WebSite','@id':'https://meetbundle.com/#website','name':'Meet Bundle','url':'https://meetbundle.com/','publisher':{'@id':'https://meetbundle.com/#org'},'inLanguage':[HREFLANG.get(c,c) for c in LANGS]},
-   {'@type':'MobileApplication','name':'Meet Bundle','alternateName':HOME_TITLE[code],'operatingSystem':'Android, iOS','applicationCategory':'LifestyleApplication','applicationSubCategory':'Dating','description':re.sub(r'(?<!Meet )\bBundle\b','Meet Bundle',desc),'url':home,'inLanguage':lang,'image':'https://meetbundle.com/og.png','downloadUrl':PLAY_URL,'installUrl':PLAY_URL,'publisher':{'@id':'https://meetbundle.com/#org'},'offers':{'@type':'Offer','price':'0','priceCurrency':'USD'}},
+   {'@type':'MobileApplication','name':'Meet Bundle','alternateName':HOME_TITLE[code],'operatingSystem':'Android','applicationCategory':'LifestyleApplication','applicationSubCategory':'Dating','description':re.sub(r'(?<!Meet )\bBundle\b','Meet Bundle',desc),'url':home,'inLanguage':lang,'image':'https://meetbundle.com/og.png','downloadUrl':PLAY_URL,'installUrl':PLAY_URL,'publisher':{'@id':'https://meetbundle.com/#org'},'offers':{'@type':'Offer','price':'0','priceCurrency':'USD'}},
    {'@type':'FAQPage','inLanguage':lang,'mainEntity':[{'@type':'Question','name':t(q),'acceptedAnswer':{'@type':'Answer','text':' '.join(t(a) for a in ans)}} for q,ans in FAQ]}]
   return '<script type="application/ld+json">'+json.dumps({'@context':'https://schema.org','@graph':g},ensure_ascii=False).replace('</','<\\/')+'</script>'
 SW=('<!--i18n--><label class="langsw"><span class="sr">%LABEL%</span>'
@@ -157,7 +157,8 @@ def build():
       if code=='ko':font+='<style>body{word-break:keep-all;overflow-wrap:break-word}</style>'
       rtl='<style>[dir=rtl] .phone,[dir=rtl] .shot-img{direction:ltr}[dir=rtl] ol.steps,[dir=rtl] ul{padding-inline-start:20px;padding-left:0}[dir=rtl] #prev svg{transform:scaleX(-1)}[dir=rtl] #next svg{transform:none!important}[dir=rtl] .h2,[dir=rtl] h1,[dir=rtl] h2{letter-spacing:0}</style>' if d=='rtl' else ''
       i18njs='' if code=='en' else '<script>window.I18N=%s</script>'%json.dumps({k:M.get(k,k) for k in JS},ensure_ascii=False)
-      ld='' if f!='index.html' else jsonld(code,({} if code=='en' else M),(M.get(en[1],en[1]) if code!='en' else en[1]))
+      desc=html.unescape(re.search(r'<meta name="description" content="([^"]*)"',src)[1])
+      ld='' if f!='index.html' else jsonld(code,({} if code=='en' else M),(desc if code=='en' else M[desc]))
       head_inj=f'\n<!--i18n-->{alt}{det}{font}{rtl}{i18njs}{ld}<!--/i18n-->'
       sel=opts.replace('value="%s"'%code,'value="%s" selected'%code)
       langre='|'.join(c for c in avail if c!='en')
