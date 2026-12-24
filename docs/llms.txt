@@ -1,6 +1,6 @@
 # Meet Bundle
 
-> Meet Bundle is a free dating app for adults 18 and over, on iOS and Android. Members discover singles nearby, show interest with a Wink, a Like or a Spark (a Like with a short message), and can chat as soon as the interest is mutual. Seeing who likes you is free.
+> Meet Bundle is a free dating app for adults 18 and over, on Android. An iOS version is coming soon. Members discover singles nearby, show interest with a Wink, a Like or a Spark (a Like with a short message), and can chat as soon as the interest is mutual. Seeing who likes you is free.
 
 Meet Bundle currently focuses on Thailand, starting with Bangkok and Pattaya. The app and website are available in English and Thai, and the website in 15 more languages.
 

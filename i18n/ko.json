@@ -469,5 +469,10 @@
 "하루 앱 사용 시간은 90일 동안 또는 계정을 삭제할 때까지 보관합니다. 셀카는 운영팀이 결정을 내린 후 30일이 지나면, 또는 계정을 삭제하면 삭제합니다. 다른 사진과 마찬가지로, 삭제된 셀카는 비공개 저장소에서 7일 동안 복구할 수 있으며, 그 후 영구 삭제됩니다.",
 "앱을 처음 열 때와 가입을 완료할 때, 앱은 회사의 광고 성과 측정 제공업체인 AppsFlyer에 이를 알립니다. AppsFlyer는 기기 유형, 시스템 및 앱 버전, IP 주소, 이 설치에 대해 AppsFlyer가 생성한 식별자, 그리고 회사의 광고 중 하나를 탭한 경우 어떤 광고였는지(App Store 또는 Google Play에서 제공)를 전달받습니다. 광고 ID, 이름, 이메일, 사진, 프로필, 메시지는 전달받지 않습니다. AppsFlyer는 Meta, TikTok, Google에 각 사의 광고가 설치와 가입으로 이어졌는지 알려 주며, 이를 통해 회사는 자사의 어떤 광고가 효과가 있는지 확인할 수 있습니다.",
 "AppsFlyer를 사용해 회사의 어떤 광고가 설치와 가입으로 이어지는지 측정합니다.",
-"서비스 제공업체로는 호스팅의 Render, 사진 저장의 AWS, 이메일의 Resend, 푸시 알림의 Firebase Cloud Messaging, Google 로그인의 Google, 'Apple로 로그인'의 Apple, 오류 진단의 Sentry, 광고 성과 측정의 AppsFlyer, 웹사이트 분석의 Cloudflare가 있습니다. 법률에 따라 필요한 경우에도 데이터를 공개할 수 있습니다."
+"서비스 제공업체로는 호스팅의 Render, 사진 저장의 AWS, 이메일의 Resend, 푸시 알림의 Firebase Cloud Messaging, Google 로그인의 Google, 'Apple로 로그인'의 Apple, 오류 진단의 Sentry, 광고 성과 측정의 AppsFlyer, 웹사이트 분석의 Cloudflare가 있습니다. 법률에 따라 필요한 경우에도 데이터를 공개할 수 있습니다.",
+"Meet Bundle은 Android용 데이팅 앱이에요. iOS 버전도 곧 출시돼요. Wink, Like 또는 메시지를 담은 Spark를 보내고, 서로 마음이 통하면 바로 대화를 시작하세요.",
+"Android용 데이팅 앱 · iOS 출시 예정",
+"출시 예정:",
+"Android에서 무료로 다운로드하세요. iOS 버전도 곧 출시돼요.",
+"Android에서 무료. iOS 버전도 곧 출시돼요."
 ]

@@ -469,5 +469,10 @@
 "Chúng tôi lưu thời lượng bạn dùng ứng dụng mỗi ngày trong 90 ngày, hoặc cho đến khi bạn xóa tài khoản. Chúng tôi xóa ảnh selfie sau 30 ngày kể từ khi đội ngũ của chúng tôi đưa ra quyết định về ảnh đó, hoặc khi bạn xóa tài khoản. Cũng như các ảnh khác, ảnh selfie đã bị xóa có thể được khôi phục từ kho lưu trữ riêng tư trong 7 ngày, sau đó bị xóa vĩnh viễn.",
 "Khi bạn mở ứng dụng lần đầu và khi bạn hoàn tất đăng ký, ứng dụng sẽ báo cho AppsFlyer, nhà cung cấp dịch vụ đo lường quảng cáo của chúng tôi. AppsFlyer nhận được loại thiết bị, phiên bản hệ điều hành và ứng dụng, địa chỉ IP, một mã định danh mà AppsFlyer tạo cho lượt cài đặt này và, nếu bạn đã nhấn vào một quảng cáo của chúng tôi, đó là quảng cáo nào (thông tin từ App Store hoặc Google Play). AppsFlyer không nhận được ID quảng cáo, tên, email, ảnh, hồ sơ hay tin nhắn của bạn. AppsFlyer cho Meta, TikTok và Google biết quảng cáo của họ có dẫn đến lượt cài đặt và đăng ký hay không, để chúng tôi biết quảng cáo nào của mình có hiệu quả.",
 "Đo lường quảng cáo nào của chúng tôi dẫn đến lượt cài đặt và đăng ký, bằng AppsFlyer.",
-"Các nhà cung cấp gồm Render cho lưu trữ hệ thống, AWS cho lưu ảnh, Resend cho email, Firebase Cloud Messaging cho thông báo đẩy, Google cho đăng nhập bằng Google, Apple cho Đăng nhập bằng Apple, Sentry cho chẩn đoán lỗi, AppsFlyer cho đo lường quảng cáo và Cloudflare cho phân tích trang web. Chúng tôi cũng có thể tiết lộ dữ liệu khi pháp luật yêu cầu."
+"Các nhà cung cấp gồm Render cho lưu trữ hệ thống, AWS cho lưu ảnh, Resend cho email, Firebase Cloud Messaging cho thông báo đẩy, Google cho đăng nhập bằng Google, Apple cho Đăng nhập bằng Apple, Sentry cho chẩn đoán lỗi, AppsFlyer cho đo lường quảng cáo và Cloudflare cho phân tích trang web. Chúng tôi cũng có thể tiết lộ dữ liệu khi pháp luật yêu cầu.",
+"Meet Bundle là ứng dụng hẹn hò cho Android, sắp có trên iOS. Gửi Wink, Like hoặc Spark kèm lời nhắn, và bắt đầu trò chuyện ngay khi cả hai cùng thích nhau.",
+"Ứng dụng hẹn hò cho Android · Sắp có trên iOS",
+"Sắp có trên",
+"Tải miễn phí trên Android. Sắp có trên iOS.",
+"Miễn phí trên Android. Sắp có trên iOS."
 ]
