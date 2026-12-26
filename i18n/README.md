@@ -31,6 +31,13 @@ Taiwan-specific wording, add it to `zh-hant-overrides.json`, keyed by its Simpli
 `HOME_TITLE` in `build.py` sets each language's homepage `<title>` and the app's `alternateName` in the
 structured data. English and Thai match the store app names; keep them in step when the store name changes.
 
+## Google Play buttons
+Play buttons carry an install referrer so Play Console can show store traffic from the website (store listing
+report, filter by UTM source `meetbundle.com`). The UTM campaign is the page: `home`, `free-dating-app` or
+`safe-dating`. It is the same in every language on purpose: Play Console groups low-volume values under "Other",
+and already breaks results down by country and language. Copy the whole link when adding a button, and give a new
+page its own campaign. Structured data and `llms.txt` keep the plain store link.
+
 ## llms.txt
 `docs/llms.txt` is a hand-written plain-language summary for AI assistants. It isn't built: update it
 when a fact it states changes (price, age rule, safety features, pages).
